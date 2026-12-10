@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <title>Push-Ups 100</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="day-counter" id="day-display">День: 1/100 🔥</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-bar"></div>
+            </div>
+        </header>
+
+        <!-- Основной контейнер (Экраны) -->
+        <main class="main-content">
+            
+            <!-- Экран 1: Ожидание (idle) -->
+            <div class="screen active" id="screen-idle">
+                <div class="huge-text" id="idle-total">30</div>
+                <p class="subtitle">раз сегодня</p>
+                <p class="hint" id="idle-sets">Подходы: 9 + 8 + 8 + 5</p>
+                <button class="btn primary" id="btn-start">Начать тренировку</button>
+            </div>
+
+            <!-- Экран 2: Подход (work) -->
+            <div class="screen" id="screen-work">
+                <p class="subtitle" id="work-set-num">Подход 1/4</p>
+                <div class="huge-text" id="work-target">9</div>
+                <p class="subtitle">раз</p>
+                <button class="btn primary" id="btn-done-set">Готово</button>
+            </div>
+
+            <!-- Экран 3: Отдых (rest) -->
+            <div class="screen" id="screen-rest">
+                <p class="subtitle">Отдых</p>
+                <div class="huge-text timer-text" id="rest-timer">60</div>
+                <p class="subtitle">секунд</p>
+                <button class="btn secondary" id="btn-skip-rest">Пропустить отдых</button>
+            </div>
+
+            <!-- Экран 4: Выполнено (done) -->
+            <div class="screen" id="screen-done">
+                <div class="huge-text success-text">✅</div>
+                <p class="subtitle" id="done-text">День 1 выполнен!</p>
+                <button class="btn primary" id="btn-next-day">К следующему дню</button>
+            </div>
+
+            <!-- Экран 5: Финиш -->
+            <div class="screen" id="screen-finished">
+                <div class="huge-text success-text">🏆</div>
+                <p class="subtitle">Программа завершена!</p>
+                <p class="hint">Ты сделал 100 дней.</p>
+            </div>
+
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <label class="checkbox-label">
+                <input type="checkbox" id="toggle-notifications">
+                <span>Напоминания</span>
+            </label>
+            <button class="btn-text" id="btn-reset">Сброс</button>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
