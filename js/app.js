@@ -127,6 +127,7 @@ function showWorkScreen() {
 }
 
 function completeSet() {
+    if (navigator.vibrate) navigator.vibrate(200);
     sounds.startEnd();
     
     if (session.currentSet < 4) {
@@ -156,11 +157,13 @@ function startRestTimer(seconds) {
 }
 
 function endRest() {
+    if (navigator.vibrate) navigator.vibrate([100, 100, 100]);
     sounds.restEnd();
     showWorkScreen();
 }
 
 function finishDay() {
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 500]);
     state.completed[session.currentDay] = true;
     state.date = new Date().toISOString().split('T')[0];
     saveState();
