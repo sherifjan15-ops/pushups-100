@@ -3,10 +3,12 @@ const STORAGE_KEY = 'push100_v1';
 const TOTAL_DAYS = 100;
 
 let state = {
-    completed: {}, // {"1": true, "2": true}
+    completed: {}, 
     date: new Date().toISOString().split('T')[0],
     notificationFlag: false,
-    lastReminderDate: ""
+    lastReminderDate: "",
+    totalPushups: 0,
+    exercise: "Отжимания" // Новое: выбор упражнения
 };
 
 let session = {
@@ -28,22 +30,17 @@ function initAudio() {
 
 function playTone(freq, duration, repeat = 1, interval = 0) {
     if (!audioCtx) return;
-    
     for (let i = 0; i < repeat; i++) {
         setTimeout(() => {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            
             osc.type = 'sine';
             osc.frequency.value = freq;
-            
             osc.connect(gain);
             gain.connect(audioCtx.destination);
-            
             gain.gain.setValueAtTime(0, audioCtx.currentTime);
             gain.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + 0.01);
             gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-            
             osc.start(audioCtx.currentTime);
             osc.stop(audioCtx.currentTime + duration);
         }, i * interval * 1000);
@@ -93,6 +90,11 @@ function updateUI() {
     const currentDay = getCurrentDay();
     document.getElementById('day-display').textContent = `День: ${currentDay > TOTAL_DAYS ? TOTAL_DAYS : currentDay}/${TOTAL_DAYS} 🔥`;
     
+    // Обновляем счетчик и название упражнения
+    document.getElementById('total-pushups').textContent = `Всего сделано: ${state.totalPushups || 0}`;
+    document.getElementById('idle-unit').textContent = `${state.exercise.toLowerCase()} сегодня`;
+    document.getElementById('exercise-select').value = state.exercise;
+
     const progressPercent = (Object.keys(state.completed).length / TOTAL_DAYS) * 100;
     document.getElementById('progress-bar').style.width = `${progressPercent}%`;
 
@@ -127,7 +129,9 @@ function showWorkScreen() {
 }
 
 function completeSet() {
+    // ВИБРАЦИЯ
     if (navigator.vibrate) navigator.vibrate(200);
+    
     sounds.startEnd();
     
     if (session.currentSet < 4) {
@@ -157,13 +161,21 @@ function startRestTimer(seconds) {
 }
 
 function endRest() {
+    // ВИБРАЦИЯ
     if (navigator.vibrate) navigator.vibrate([100, 100, 100]);
+    
     sounds.restEnd();
     showWorkScreen();
 }
 
 function finishDay() {
+    // ВИБРАЦИЯ
     if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 500]);
+    
+    // Считаем общее количество
+    const todayTotal = session.sets.reduce((a, b) => a + b, 0);
+    state.totalPushups = (state.totalPushups || 0) + todayTotal; 
+
     state.completed[session.currentDay] = true;
     state.date = new Date().toISOString().split('T')[0];
     saveState();
@@ -216,8 +228,8 @@ function checkReminders() {
                 const total = targets.reduce((a, b) => a + b, 0);
                 
                 if ("Notification" in window && Notification.permission === "granted") {
-                    new Notification("Push-ups", {
-                        body: `День ${currentDay}: ${total} раз`,
+                    new Notification("Тренировка", {
+                        body: `День ${currentDay}: ${state.exercise} - ${total} раз`,
                         icon: "icon-192.png"
                     });
                     state.lastReminderDate = todayStr;
@@ -241,6 +253,13 @@ document.addEventListener('DOMContentLoaded', () => {
     loadState();
     initNotifications();
     checkReminders();
+
+    // Обработчик выбора упражнения
+    document.getElementById('exercise-select').addEventListener('change', (e) => {
+        state.exercise = e.target.value;
+        saveState();
+        updateUI();
+    });
 
     document.getElementById('btn-start').addEventListener('click', startWorkout);
     document.getElementById('btn-done-set').addEventListener('click', completeSet);
