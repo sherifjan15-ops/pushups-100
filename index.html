@@ -28,10 +28,22 @@
         <main class="main-content">
             
             <!-- Экран 1: Ожидание (idle) -->
-            <div class="screen active" id="screen-idle">
+                        <div class="screen active" id="screen-idle">
                 <div class="huge-text" id="idle-total">30</div>
-                <p class="subtitle">раз сегодня</p>
+                <p class="subtitle" id="idle-unit">раз сегодня</p>
                 <p class="hint" id="idle-sets">Подходы: 9 + 8 + 8 + 5</p>
+                
+                <!-- НОВЫЙ БЛОК: Выбор упражнения -->
+                <select id="exercise-select" style="margin-bottom: 20px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white; border: 1px solid #333; font-size: 1rem; outline: none;">
+                    <option value="Отжимания">Отжимания</option>
+                    <option value="Приседания">Приседания</option>
+                    <option value="Подтягивания">Подтягивания</option>
+                    <option value="Упражнения на пресс">Упражнения на пресс</option>
+                    <option value="Бёрпи">Бёрпи</option>
+                    <option value="Тяга гантели">Тяга гантели</option>
+                </select>
+                <!-- КОНЕЦ НОВОГО БЛОКА -->
+
                 <button class="btn primary" id="btn-start">Начать тренировку</button>
             </div>
 
