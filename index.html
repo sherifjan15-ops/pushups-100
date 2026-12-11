@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     
-    <title>Push-Ups 100</title>
+    <title>100 Тренировок</title>
     
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
@@ -28,12 +28,14 @@
         <main class="main-content">
             
             <!-- Экран 1: Ожидание (idle) -->
-                        <div class="screen active" id="screen-idle">
+            <div class="screen active" id="screen-idle">
                 <div class="huge-text" id="idle-total">30</div>
                 <p class="subtitle" id="idle-unit">раз сегодня</p>
                 <p class="hint" id="idle-sets">Подходы: 9 + 8 + 8 + 5</p>
                 
-                <!-- НОВЫЙ БЛОК: Выбор упражнения -->
+                <p class="hint" id="total-pushups" style="color: #00ff88; font-weight: bold; margin-top: 5px;">Всего сделано: 0</p>
+                
+                <!-- Выбор упражнения -->
                 <select id="exercise-select" style="margin-bottom: 20px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white; border: 1px solid #333; font-size: 1rem; outline: none;">
                     <option value="Отжимания">Отжимания</option>
                     <option value="Приседания">Приседания</option>
@@ -42,7 +44,6 @@
                     <option value="Бёрпи">Бёрпи</option>
                     <option value="Тяга гантели">Тяга гантели</option>
                 </select>
-                <!-- КОНЕЦ НОВОГО БЛОКА -->
 
                 <button class="btn primary" id="btn-start">Начать тренировку</button>
             </div>
