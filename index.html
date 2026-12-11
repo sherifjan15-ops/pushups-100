@@ -6,49 +6,47 @@
     <meta name="theme-color" content="#0a0a0a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    
     <title>100 Тренировок</title>
-    
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-
     <div class="app-container">
-        <!-- Шапка -->
         <header class="header">
             <div class="day-counter" id="day-display">День: 1/100 🔥</div>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progress-bar"></div>
-            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-bar"></div></div>
         </header>
 
-        <!-- Основной контейнер (Экраны) -->
         <main class="main-content">
-            
-            <!-- Экран 1: Ожидание (idle) -->
+            <!-- Экран 1: Ожидание -->
             <div class="screen active" id="screen-idle">
                 <div class="huge-text" id="idle-total">30</div>
                 <p class="subtitle" id="idle-unit">раз сегодня</p>
                 <p class="hint" id="idle-sets">Подходы: 9 + 8 + 8 + 5</p>
+                <p class="hint" id="total-pushups" style="color: #00ff88; font-weight: bold;">Всего сделано: 0</p>
                 
-                <p class="hint" id="total-pushups" style="color: #00ff88; font-weight: bold; margin-top: 5px;">Всего сделано: 0</p>
-                
-                <!-- Выбор упражнения -->
-                <select id="exercise-select" style="margin-bottom: 20px; padding: 10px; border-radius: 8px; background: #1a1a1a; color: white; border: 1px solid #333; font-size: 1rem; outline: none;">
-                    <option value="Отжимания">Отжимания</option>
-                    <option value="Приседания">Приседания</option>
-                    <option value="Подтягивания">Подтягивания</option>
-                    <option value="Упражнения на пресс">Упражнения на пресс</option>
-                    <option value="Бёрпи">Бёрпи</option>
-                    <option value="Тяга гантели">Тяга гантели</option>
-                </select>
+                <div class="settings-row">
+                    <select id="exercise-select" class="custom-select">
+                        <option value="Отжимания">Отжимания</option>
+                        <option value="Приседания">Приседания</option>
+                        <option value="Подтягивания">Подтягивания</option>
+                        <option value="Упражнения на пресс">Упражнения на пресс</option>
+                        <option value="Бёрпи">Бёрпи</option>
+                    </select>
+                    <select id="rest-time-select" class="custom-select">
+                        <option value="30">Отдых 30с</option>
+                        <option value="60">Отдых 60с</option>
+                        <option value="90">Отдых 90с</option>
+                        <option value="120">Отдых 120с</option>
+                    </select>
+                </div>
 
                 <button class="btn primary" id="btn-start">Начать тренировку</button>
+                <button class="btn secondary" id="btn-history" style="margin-top: 10px;">История тренировок</button>
             </div>
 
-            <!-- Экран 2: Подход (work) -->
+            <!-- Экран 2: Подход -->
             <div class="screen" id="screen-work">
                 <p class="subtitle" id="work-set-num">Подход 1/4</p>
                 <div class="huge-text" id="work-target">9</div>
@@ -56,7 +54,7 @@
                 <button class="btn primary" id="btn-done-set">Готово</button>
             </div>
 
-            <!-- Экран 3: Отдых (rest) -->
+            <!-- Экран 3: Отдых -->
             <div class="screen" id="screen-rest">
                 <p class="subtitle">Отдых</p>
                 <div class="huge-text timer-text" id="rest-timer">60</div>
@@ -64,32 +62,39 @@
                 <button class="btn secondary" id="btn-skip-rest">Пропустить отдых</button>
             </div>
 
-            <!-- Экран 4: Выполнено (done) -->
+            <!-- Экран 4: Выполнено -->
             <div class="screen" id="screen-done">
                 <div class="huge-text success-text">✅</div>
                 <p class="subtitle" id="done-text">День 1 выполнен!</p>
                 <button class="btn primary" id="btn-next-day">К следующему дню</button>
             </div>
 
-            <!-- Экран 5: Финиш -->
+            <!-- Экран 5: История -->
+            <div class="screen" id="screen-history">
+                <h2 style="margin-bottom: 20px; color: #00ff88;">История</h2>
+                <div id="history-list" class="history-container"></div>
+                <button class="btn secondary" id="btn-close-history" style="margin-top: 20px;">Назад</button>
+            </div>
+
+            <!-- Экран 6: Финиш -->
             <div class="screen" id="screen-finished">
                 <div class="huge-text success-text">🏆</div>
                 <p class="subtitle">Программа завершена!</p>
-                <p class="hint">Ты сделал 100 дней.</p>
             </div>
-
         </main>
 
-        <!-- Футер -->
         <footer class="footer">
             <label class="checkbox-label">
                 <input type="checkbox" id="toggle-notifications">
                 <span>Напоминания</span>
             </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="toggle-voice" checked>
+                <span>Голос</span>
+            </label>
             <button class="btn-text" id="btn-reset">Сброс</button>
         </footer>
     </div>
-
     <script src="js/app.js"></script>
 </body>
 </html>
