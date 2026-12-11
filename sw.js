@@ -1,4 +1,4 @@
-const CACHE_NAME = 'push100-v1';
+const CACHE_NAME = 'push100-v4';
 const ASSETS = [
     './',
     './index.html',
